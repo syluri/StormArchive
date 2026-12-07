@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StormArchive.MeaningPage"
+             Title="Co to znaczy">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Skala Enhanced Fujita (EF)" FontSize="20" FontAttributes="Bold" />
+            <Label Text="EF0 (105–137 km/h): Lekkie uszkodzenia dachów i gałęzi. Pozostań w budynku z dala od okien." />
+            <Label Text="EF1 (138–178 km/h): Zrywanie dachówek, wybijanie szyb. Zejdź na najniższą kondygnację." />
+            <Label Text="EF2 (179–218 km/h): Poważne zniszczenia domów, wyrywanie drzew. Zejdź do piwnicy." />
+            <Label Text="EF3 (219–266 km/h): Ciężkie zniszczenia murowanych budynków. Zagrożenie życia – ukryj się w schronie lub łazience bez okien." />
+            <Label Text="EF4–EF5 (ponad 267 km/h): Zniszczenia katastrofalne. Natychmiast zejdź do podziemnego schronu." />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

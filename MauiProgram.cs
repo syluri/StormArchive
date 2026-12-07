@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using StormArchive.Services;
+using StormArchive.ViewModels;
 
 namespace StormArchive
 {
@@ -18,6 +20,10 @@ namespace StormArchive
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<TornadoService>();
+            builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<MeaningPage>();
 
             return builder.Build();
         }
