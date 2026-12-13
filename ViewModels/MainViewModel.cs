@@ -43,7 +43,7 @@ public partial class MainViewModel : ObservableObject
 
         try
         {
-            var dane = await _service.PobierzAsync(ChosenYear);
+            var dane = await _service.GetTornadoesAsync(ChosenYear);
             Tornadoes.Clear();
 
             if (dane?.Features is not null)
