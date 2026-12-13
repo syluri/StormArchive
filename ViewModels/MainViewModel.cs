@@ -10,6 +10,7 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly TornadoService _service;
 
+    public event Action? DaneZaladowane;
     public MainViewModel(TornadoService service)
     {
         _service = service;
@@ -23,7 +24,7 @@ public partial class MainViewModel : ObservableObject
     private string _errorMess = string.Empty;
 
     [ObservableProperty]
-    private int _chosenYear = 2023;
+    private int _chosenYear = 2017;
 
     public ObservableCollection<TornadoWlasciwosci> Tornadoes { get; } = [];
 
@@ -54,6 +55,13 @@ public partial class MainViewModel : ObservableObject
                         Tornadoes.Add(item.Wlasciwosci);
                 }
             }
+
+            if (Tornadoes.Count == 0)
+            {
+                ErrorMess = $"Brak danych o tornadach dla roku {ChosenYear}.";
+            }
+
+            DaneZaladowane?.Invoke();
         }
         catch (HttpRequestException)
         {

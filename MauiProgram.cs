@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using StormArchive.Services;
 using StormArchive.ViewModels;
+using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace StormArchive
 {
@@ -11,6 +12,7 @@ namespace StormArchive
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseSkiaSharp()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

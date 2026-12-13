@@ -1,13 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
              xmlns:models="clr-namespace:StormArchive.Models"
              xmlns:vm="clr-namespace:StormArchive.ViewModels"
              x:Class="StormArchive.MainPage"
              x:DataType="vm:MainViewModel"
              Title="Archiwum Tornad NOAA">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+    <Grid RowDefinitions="Auto,Auto,3*,2*" Padding="12" RowSpacing="8">
 
         <HorizontalStackLayout Grid.Row="0" Spacing="10">
             <Label Text="Rok:" VerticalOptions="Center" FontAttributes="Bold" />
@@ -21,22 +22,35 @@
                TextColor="Red"
                FontAttributes="Bold" />
 
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Tornadoes}">
+        <mapsui:MapControl Grid.Row="2"
+                   x:Name="Mapa"
+                   MinimumHeightRequest="250" />
+
+            <CollectionView Grid.Row="3" ItemsSource="{Binding Tornadoes}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnTornadoSelected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:TornadoWlasciwosci">
-                    <Border Padding="12" Margin="0,4" StrokeShape="RoundRectangle 8">
-                        <VerticalStackLayout Spacing="4">
-                            <Label FontAttributes="Bold" FontSize="16">
-                                <Label.Text>
-                                    <MultiBinding StringFormat="Stan: {0} | Siła: EF{1}">
-                                        <Binding Path="Stan" />
-                                        <Binding Path="SilaEf" />
-                                    </MultiBinding>
-                                </Label.Text>
-                            </Label>
-                            <Label Text="{Binding DlugoscMil, StringFormat='Długość trasy: {0} mil'}" />
-                            <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0} jardów'}" />
-                        </VerticalStackLayout>
+                    <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="8,*" ColumnSpacing="10">
+                            <BoxView Grid.Column="0"
+                                     Color="{Binding KolorEfMaui}"
+                                     CornerRadius="4" />
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label FontAttributes="Bold" FontSize="15">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} | Stan: {1} | {2}">
+                                            <Binding Path="DataTekst" />
+                                            <Binding Path="Stan" />
+                                            <Binding Path="SilaTekst" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding DlugoscMil, StringFormat='Długość: {0:F1} mil'}" FontSize="13" />
+                                <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0:F0} jardów'}" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
