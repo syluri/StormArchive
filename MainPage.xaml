@@ -26,35 +26,39 @@
                    x:Name="Mapa"
                    MinimumHeightRequest="250" />
 
-            <CollectionView Grid.Row="3" ItemsSource="{Binding Tornadoes}"
-                        SelectionMode="Single"
-                        SelectionChanged="OnTornadoSelected">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:TornadoWlasciwosci">
-                    <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
-                        <Grid ColumnDefinitions="8,*" ColumnSpacing="10">
-                            <BoxView Grid.Column="0"
-                                     Color="{Binding KolorEfMaui}"
-                                     CornerRadius="4" />
+        <RefreshView Grid.Row="3"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshDataCommand}">
+            <CollectionView ItemsSource="{Binding Tornadoes}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnTornadoSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TornadoWlasciwosci">
+                        <Border Padding="10" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="8,*" ColumnSpacing="10">
+                                <BoxView Grid.Column="0"
+                                         Color="{Binding KolorEfMaui}"
+                                         CornerRadius="4" />
 
-                            <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                <Label FontAttributes="Bold" FontSize="15">
-                                    <Label.Text>
-                                        <MultiBinding StringFormat="{}{0} | Stan: {1} | {2}">
-                                            <Binding Path="DataTekst" />
-                                            <Binding Path="Stan" />
-                                            <Binding Path="SilaTekst" />
-                                        </MultiBinding>
-                                    </Label.Text>
-                                </Label>
-                                <Label Text="{Binding DlugoscMil, StringFormat='Długość: {0:F1} mil'}" FontSize="13" />
-                                <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0:F0} jardów'}" FontSize="13" />
-                            </VerticalStackLayout>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label FontAttributes="Bold" FontSize="15">
+                                        <Label.Text>
+                                            <MultiBinding StringFormat="{}{0} | Stan: {1} | {2}">
+                                                <Binding Path="DataTekst" />
+                                                <Binding Path="Stan" />
+                                                <Binding Path="SilaTekst" />
+                                            </MultiBinding>
+                                        </Label.Text>
+                                    </Label>
+                                    <Label Text="{Binding DlugoscMil, StringFormat='Długość: {0:F1} mil'}" FontSize="13" />
+                                    <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0:F0} jardów'}" FontSize="13" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
 
     </Grid>
 </ContentPage>

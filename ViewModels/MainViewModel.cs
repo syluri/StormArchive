@@ -18,7 +18,11 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RefreshDataCommand))]
     private bool _isBusy;
+
+    [ObservableProperty]
+    private bool _isRefreshing;
 
     [ObservableProperty]
     private string _errorMess = string.Empty;
@@ -33,9 +37,23 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task Refresh()
     {
+        await LoadDataAsync(false);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanRefresh))]
+    private async Task RefreshData()
+    {
+        await LoadDataAsync(true);
+    }
+
+    private async Task LoadDataAsync(bool isPullToRefresh)
+    {
+        IsRefreshing = isPullToRefresh;
+
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
             ErrorMess = "Brak połączenia z internetem.";
+            IsRefreshing = false;
             return;
         }
 
@@ -74,6 +92,7 @@ public partial class MainViewModel : ObservableObject
         finally
         {
             IsBusy = false;
+            IsRefreshing = false;
         }
     }
 
