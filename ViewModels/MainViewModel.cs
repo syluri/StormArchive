@@ -38,6 +38,17 @@ public partial class MainViewModel : ObservableObject
         : InterpretujSileEf(WybraneTornado.SilaEfInt);
 
     public ObservableCollection<TornadoWlasciwosci> Tornadoes { get; } = [];
+    public ObservableCollection<TornadoWlasciwosci> AllTornadoes { get; } = [];
+
+    [RelayCommand]
+    private void LoadMore()
+    {
+        if (Tornadoes.Count >= AllTornadoes.Count)
+            return;
+
+        for (var i = Tornadoes.Count; i < Math.Min(Tornadoes.Count + 5, AllTornadoes.Count); i++)
+            Tornadoes.Add(AllTornadoes[i]);
+    }
     private bool CanRefresh() => !IsBusy;
 
     [RelayCommand(CanExecute = nameof(CanRefresh))]
@@ -56,6 +67,7 @@ public partial class MainViewModel : ObservableObject
         {
             var dane = await _service.GetTornadoesAsync(ChosenYear);
             Tornadoes.Clear();
+            AllTornadoes.Clear();
             WybraneTornado = null;
 
             if (dane?.Features is not null)
@@ -63,9 +75,15 @@ public partial class MainViewModel : ObservableObject
                 foreach (var item in dane.Features)
                 {
                     if (item.Wlasciwosci is not null)
+                    {
+                        AllTornadoes.Add(item.Wlasciwosci);
                         Tornadoes.Add(item.Wlasciwosci);
+                    }
                 }
             }
+
+            while (Tornadoes.Count > 5)
+                Tornadoes.RemoveAt(5);
             if (Tornadoes.Count == 0)
             {
                 ErrorMess = $"Brak danych o tornadach dla roku {ChosenYear}.";

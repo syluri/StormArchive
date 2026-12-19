@@ -93,7 +93,7 @@ public partial class MainPage : ContentPage
     {
         var obiekty = new List<IFeature>();
 
-        foreach (var t in _vm.Tornadoes)
+        foreach (var t in _vm.AllTornadoes)
         {
             if (!CzyPoprawneWspolrzedne(t.StartLat, t.StartLon))
                 continue;

@@ -60,6 +60,8 @@
                      IsRefreshing="{Binding IsRefreshing}"
                      Command="{Binding RefreshDataCommand}">
             <CollectionView ItemsSource="{Binding Tornadoes}"
+                            RemainingItemsThreshold="1"
+                            RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
                             SelectionMode="Single"
                             SelectionChanged="OnTornadoSelected">
                 <CollectionView.ItemTemplate>
