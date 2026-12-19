@@ -8,7 +8,7 @@
              x:DataType="vm:MainViewModel"
              Title="Archiwum Tornad NOAA">
 
-    <Grid RowDefinitions="Auto,Auto,3*,2*" Padding="12" RowSpacing="8">
+    <Grid RowDefinitions="Auto,Auto,3*,Auto,2*" Padding="12" RowSpacing="8">
 
         <HorizontalStackLayout Grid.Row="0" Spacing="10">
             <Label Text="Rok:" VerticalOptions="Center" FontAttributes="Bold" />
@@ -20,13 +20,42 @@
         <Label Grid.Row="1"
                Text="{Binding ErrorMess}"
                TextColor="Red"
-               FontAttributes="Bold" />
+               FontAttributes="Bold">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding ErrorMess}" Value="">
+                    <Setter Property="IsVisible" Value="False"/>
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
 
         <mapsui:MapControl Grid.Row="2"
-                   x:Name="Mapa"
-                   MinimumHeightRequest="250" />
+                           x:Name="Mapa"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Fill" />
 
-        <RefreshView Grid.Row="3"
+        <Border Grid.Row="3"
+                IsVisible="{Binding CzyWybranoTornado}"
+                Padding="10"
+                StrokeShape="RoundRectangle 8">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Label Grid.Column="0"
+                       Text="{Binding WybranaPorada}"
+                       FontSize="13"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="Pełna skala EF: "
+                       TextColor="#B39DDB"
+                       FontAttributes="Bold"
+                       FontSize="13"
+                       VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnInterpretacjaTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+        </Border>
+
+        <RefreshView Grid.Row="4"
                      IsRefreshing="{Binding IsRefreshing}"
                      Command="{Binding RefreshDataCommand}">
             <CollectionView ItemsSource="{Binding Tornadoes}"
@@ -41,17 +70,31 @@
                                          CornerRadius="4" />
 
                                 <VerticalStackLayout Grid.Column="1" Spacing="2">
-                                    <Label FontAttributes="Bold" FontSize="15">
-                                        <Label.Text>
-                                            <MultiBinding StringFormat="{}{0} | Stan: {1} | {2}">
-                                                <Binding Path="DataTekst" />
-                                                <Binding Path="Stan" />
-                                                <Binding Path="SilaTekst" />
-                                            </MultiBinding>
-                                        </Label.Text>
-                                    </Label>
+                                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                                        <Label Grid.Column="0" FontAttributes="Bold" FontSize="15">
+                                            <Label.Text>
+                                                <MultiBinding StringFormat="{}{0} | Stan: {1} | {2}">
+                                                    <Binding Path="DataTekst" />
+                                                    <Binding Path="Stan" />
+                                                    <Binding Path="SilaTekst" />
+                                                </MultiBinding>
+                                            </Label.Text>
+                                        </Label>
+                                        <Label Grid.Column="1"
+                                               Text="Skala EF"
+                                               FontSize="13"
+                                               VerticalOptions="Center">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnInterpretacjaTapped"/>
+                                            </Label.GestureRecognizers>
+                                        </Label>
+                                    </Grid>
                                     <Label Text="{Binding DlugoscMil, StringFormat='Długość: {0:F1} mil'}" FontSize="13" />
                                     <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0:F0} jardów'}" FontSize="13" />
+                                    <Label Text="{Binding PoszkodowaniTekst}"
+                                           IsVisible="{Binding MaPoszkodowanych}"
+                                           TextColor="OrangeRed"
+                                           FontSize="13" />
                                 </VerticalStackLayout>
                             </Grid>
                         </Border>
