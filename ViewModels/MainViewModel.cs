@@ -18,11 +18,7 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
-    [NotifyCanExecuteChangedFor(nameof(RefreshDataCommand))]
     private bool _isBusy;
-
-    [ObservableProperty]
-    private bool _isRefreshing;
 
     [ObservableProperty]
     private string _errorMess = string.Empty;
@@ -30,30 +26,26 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private int _chosenYear = 2017;
 
-    public ObservableCollection<TornadoWlasciwosci> Tornadoes { get; } = [];
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CzyWybranoTornado))]
+    [NotifyPropertyChangedFor(nameof(WybranaPorada))]
+    private TornadoWlasciwosci? _wybraneTornado;
 
+    public bool CzyWybranoTornado => WybraneTornado is not null;
+
+    public string WybranaPorada => WybraneTornado is null
+        ? string.Empty
+        : InterpretujSileEf(WybraneTornado.SilaEfInt);
+
+    public ObservableCollection<TornadoWlasciwosci> Tornadoes { get; } = [];
     private bool CanRefresh() => !IsBusy;
 
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private async Task Refresh()
     {
-        await LoadDataAsync(false);
-    }
-
-    [RelayCommand(CanExecute = nameof(CanRefresh))]
-    private async Task RefreshData()
-    {
-        await LoadDataAsync(true);
-    }
-
-    private async Task LoadDataAsync(bool isPullToRefresh)
-    {
-        IsRefreshing = isPullToRefresh;
-
         if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
         {
             ErrorMess = "Brak połączenia z internetem.";
-            IsRefreshing = false;
             return;
         }
 
@@ -64,6 +56,7 @@ public partial class MainViewModel : ObservableObject
         {
             var dane = await _service.GetTornadoesAsync(ChosenYear);
             Tornadoes.Clear();
+            WybraneTornado = null;
 
             if (dane?.Features is not null)
             {
@@ -73,12 +66,10 @@ public partial class MainViewModel : ObservableObject
                         Tornadoes.Add(item.Wlasciwosci);
                 }
             }
-
             if (Tornadoes.Count == 0)
             {
                 ErrorMess = $"Brak danych o tornadach dla roku {ChosenYear}.";
             }
-
             DaneZaladowane?.Invoke();
         }
         catch (HttpRequestException)
@@ -91,7 +82,26 @@ public partial class MainViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            IsBusy = false; 
+        }
+    }
+
+    [ObservableProperty]
+    private bool _isRefreshing;
+
+    [RelayCommand]
+    private async Task PullToRefresh()
+    {
+        try
+        {
+            if (IsBusy)
+                return;
+
+            await Refresh();
+        }
+        finally
+        {
+            await Task.Yield();
             IsRefreshing = false;
         }
     }

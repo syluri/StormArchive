@@ -50,11 +50,23 @@ public partial class MainPage : ContentPage
         _mapaWycentrowana = true;
         Mapa.SizeChanged -= OnMapaSizeChanged;
 
-        Dispatcher.Dispatch(() =>
-        {
-            var srodekUsa = SphericalMercator.FromLonLat(new MPoint(-98.5, 39.8));
-            Mapa.Map.Navigator.CenterOnAndZoomTo(srodekUsa, 8500);
-        });
+        Dispatcher.Dispatch(WycentrujNaUSA);
+    }
+    private void WycentrujNaUSA()
+    {
+        var srodekUSA = SphericalMercator.FromLonLat(new MPoint(-98.5, 39.8));
+        Mapa.Map.Navigator.CenterOnAndZoomTo(srodekUSA, 8500);
+    }
+    private void OnResetMapClicked(object? sender, EventArgs e)
+    {
+        if (Mapa.Width <= 0 || Mapa.Height <= 0)
+            return;
+
+        WycentrujNaUSA();
+    }
+    private async void OnInterpretacjaTapped(object? sender, Microsoft.Maui.Controls.TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync("//MeaningPage");
     }
     protected override void OnAppearing()
     {
@@ -100,7 +112,7 @@ public partial class MainPage : ContentPage
                 var linia = new NtsLineString(
                 [
                     new NtsCoordinate(start.X, start.Y),
-                new NtsCoordinate(koniec.X, koniec.Y)
+                    new NtsCoordinate(koniec.X, koniec.Y)
                 ]);
 
                 var feature = new GeometryFeature { Geometry = linia };
@@ -129,6 +141,8 @@ public partial class MainPage : ContentPage
     {
         if (e.CurrentSelection.FirstOrDefault() is not TornadoWlasciwosci wybrane)
             return;
+
+        _vm.WybraneTornado = wybrane;
 
         if (Mapa.Width <= 0 || Mapa.Height <= 0)
             return;
