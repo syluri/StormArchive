@@ -14,6 +14,7 @@
             <Label Text="Rok:" VerticalOptions="Center" FontAttributes="Bold" />
             <Entry Text="{Binding ChosenYear}" Keyboard="Numeric" WidthRequest="80" />
             <Button Text="Pobierz" Command="{Binding RefreshCommand}" />
+            <Button Text ="Resetuj widok" Clicked ="OnResetMapClicked"/>
             <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
         </HorizontalStackLayout>
 
