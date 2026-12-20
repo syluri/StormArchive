@@ -58,10 +58,12 @@
 
         <RefreshView Grid.Row="4"
                      IsRefreshing="{Binding IsRefreshing}"
-                     Command="{Binding RefreshDataCommand}">
-            <CollectionView ItemsSource="{Binding Tornadoes}"
+                     Command="{Binding PullToRefreshCommand}">
+            <CollectionView x:Name="ListaTornad"
+                            ItemsSource="{Binding Tornadoes}"
                             RemainingItemsThreshold="1"
-                            RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
+                            RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
+                            Scrolled="OnCollectionViewScrolled"
                             SelectionMode="Single"
                             SelectionChanged="OnTornadoSelected">
                 <CollectionView.ItemTemplate>
