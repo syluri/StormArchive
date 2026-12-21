@@ -3,7 +3,47 @@
     x:Class="StormArchive.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:StormArchive">
+    xmlns:local="clr-namespace:StormArchive"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#0F172A"
+    Shell.TitleColor="#F8FAFC"
+    Shell.ForegroundColor="#F8FAFC"
+    Shell.TabBarBackgroundColor="#1E293B"
+    Shell.TabBarTitleColor="#38BDF8"
+    Shell.TabBarForegroundColor="#38BDF8"
+    Shell.TabBarUnselectedColor="#94A3B8">
+    
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="Auto,*,Auto"
+              VerticalOptions="Center"
+              Padding="4,0,16,0"
+              ColumnSpacing="12">
+
+            <Border Grid.Column="0"
+                    BackgroundColor="#1E293B"
+                    Stroke="#38BDF8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8"
+                    WidthRequest="36"
+                    HeightRequest="36"
+                    VerticalOptions="Center">
+                <Label Text="🌪️"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="-2">
+                <Label Text="StormArchive"
+                       TextColor="#F8FAFC"
+                       FontSize="18"
+                       FontAttributes="Bold" />
+                <Label Text="Archiwum Tornad NOAA | USA"
+                       TextColor="#94A3B8"
+                       FontSize="11" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.TitleView>
 
     <TabBar>
         <ShellContent

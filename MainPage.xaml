@@ -4,17 +4,27 @@
              xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
              xmlns:models="clr-namespace:StormArchive.Models"
              xmlns:vm="clr-namespace:StormArchive.ViewModels"
+             BackgroundColor="#0F172A"
              x:Class="StormArchive.MainPage"
              x:DataType="vm:MainViewModel"
              Title="Archiwum Tornad NOAA">
 
     <Grid RowDefinitions="Auto,Auto,3*,Auto,2*" Padding="12" RowSpacing="8">
-
         <HorizontalStackLayout Grid.Row="0" Spacing="10">
             <Label Text="Rok:" VerticalOptions="Center" FontAttributes="Bold" />
             <Entry Text="{Binding ChosenYear}" Keyboard="Numeric" WidthRequest="80" />
-            <Button Text="Pobierz" Command="{Binding RefreshCommand}" />
-            <Button Text ="Resetuj widok" Clicked ="OnResetMapClicked"/>
+            <Button Text="Pobierz" Command="{Binding RefreshCommand}" 
+                    BackgroundColor="#0284C7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Padding="16,8"/>
+            <Button Text ="Resetuj widok" 
+                    Clicked ="OnResetMapClicked"
+                    BackgroundColor="Transparent"
+                    BorderColor="#475569"
+                    BorderWidth="1"
+                    TextColor="#E2E8F0"
+                    Padding="14,8"/>
             <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
         </HorizontalStackLayout>
 
@@ -29,10 +39,7 @@
             </Label.Triggers>
         </Label>
 
-        <mapsui:MapControl Grid.Row="2"
-                           x:Name="Mapa"
-                           HorizontalOptions="Fill"
-                           VerticalOptions="Fill" />
+        <mapsui:MapControl Grid.Row="2" x:Name="Mapa" HorizontalOptions="Fill" VerticalOptions="Fill"/>
 
         <Border Grid.Row="3"
                 IsVisible="{Binding CzyWybranoTornado}"
