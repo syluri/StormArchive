@@ -18,6 +18,7 @@ public partial class MainPage : ContentPage
     private readonly MainViewModel _vm;
     private readonly MemoryLayer _warstwaTornad;
     private bool _mapaWycentrowana;
+    private bool _loadMoreTriggered;
 
     public MainPage(MainViewModel vm)
     {
@@ -91,9 +92,11 @@ public partial class MainPage : ContentPage
 
     private void RysujTornadaNaMapie()
     {
+        _loadMoreTriggered = false;
+        ListaTornad.RemainingItemsThreshold = 1;
         var obiekty = new List<IFeature>();
 
-        foreach (var t in _vm.Tornadoes)
+        foreach (var t in _vm.AllTornadoes)
         {
             if (!CzyPoprawneWspolrzedne(t.StartLat, t.StartLon))
                 continue;
@@ -137,6 +140,25 @@ public partial class MainPage : ContentPage
         Mapa.Refresh();
     }
 
+    private void OnCollectionViewScrolled(object? sender, ItemsViewScrolledEventArgs e)
+    {
+        if (e.LastVisibleItemIndex < _vm.Tornadoes.Count - 1 && _loadMoreTriggered)
+        {
+            _loadMoreTriggered = false;
+            ListaTornad.RemainingItemsThreshold = 1;
+        }
+    }
+
+    private void OnRemainingItemsThresholdReached(object? sender, EventArgs e)
+    {
+        if (_loadMoreTriggered)
+            return;
+
+        _loadMoreTriggered = true;
+        ListaTornad.RemainingItemsThreshold = -1;
+        _vm.LoadMoreCommand.Execute(null);
+    }
+
     private void OnTornadoSelected(object? sender, Microsoft.Maui.Controls.SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not TornadoWlasciwosci wybrane)
@@ -163,6 +185,7 @@ public partial class MainPage : ContentPage
         Mapa.Map.Navigator.CenterOnAndZoomTo(punkt, 100);
 
     }
+
     private static bool CzyPoprawneWspolrzedne(double? lat, double? lon)
     {
         if (!lat.HasValue || !lon.HasValue)
