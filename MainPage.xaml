@@ -103,10 +103,17 @@
                                     </Grid>
                                     <Label Text="{Binding DlugoscMil, StringFormat='Długość: {0:F1} mil'}" FontSize="13" />
                                     <Label Text="{Binding SzerokoscJardow, StringFormat='Szerokość leja: {0:F0} jardów'}" FontSize="13" />
-                                    <Label Text="{Binding PoszkodowaniTekst}"
-                                           IsVisible="{Binding MaPoszkodowanych}"
+                                <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding Ranni, StringFormat='Ranni: {0}'}"
+                                           IsVisible="{Binding MaRannych}"
                                            TextColor="OrangeRed"
                                            FontSize="13" />
+                                    <Label Text="{Binding Ofiary, StringFormat='Ofiary: {0}'}"
+                                           IsVisible="{Binding MaOfiary}"
+                                           TextColor="OrangeRed"
+                                           FontAttributes="Bold"
+                                           FontSize="13" />
+                                </HorizontalStackLayout>
                                 </VerticalStackLayout>
                             </Grid>
                         </Border>
