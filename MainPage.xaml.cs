@@ -118,11 +118,28 @@ public partial class MainPage : ContentPage
                     new NtsCoordinate(koniec.X, koniec.Y)
                 ]);
 
-                var feature = new GeometryFeature { Geometry = linia };
+                for (var i = 0; i < 20; i += 2)
+                {
+                    var poczatekOdcinka = i / 20d;
+                    var koniecOdcinka = (i + 1) / 20d;
+                    var odcinek = new NtsLineString(
+                    [
+                        new NtsCoordinate(
+                            start.X + (koniec.X - start.X) * poczatekOdcinka,
+                            start.Y + (koniec.Y - start.Y) * poczatekOdcinka),
+                        new NtsCoordinate(
+                            start.X + (koniec.X - start.X) * koniecOdcinka,
+                            start.Y + (koniec.Y - start.Y) * koniecOdcinka)
+                    ]);
 
-                feature.Styles.Add(new VectorStyle { Line = new Pen(MapsuiColor.Black, 7) });
-                feature.Styles.Add(new VectorStyle { Line = new Pen(kolor, 4) });
-                obiekty.Add(feature);
+                    var feature = new GeometryFeature { Geometry = odcinek };
+                    feature.Styles.Add(new VectorStyle
+                    {
+                        Line = new Pen(kolor, 4),
+                        Outline = null
+                    });
+                    obiekty.Add(feature);
+                }
             }
 
             var punkt = new PointFeature(start);
@@ -130,7 +147,6 @@ public partial class MainPage : ContentPage
             {
                 SymbolScale = 0.35,
                 Fill = new MapsuiBrush(kolor),
-                Outline = new Pen(MapsuiColor.Black, 1.5)
             });
             obiekty.Add(punkt);
         }
