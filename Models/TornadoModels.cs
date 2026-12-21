@@ -45,5 +45,8 @@ public record TornadoWlasciwosci(
         5 => Colors.Purple,
         _ => Colors.Gray
     };
+
+    public bool MaRannych => Ranni is > 0;
+    public bool MaOfiary => Ofiary is > 0;
 }
 
